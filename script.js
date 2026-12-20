@@ -211,22 +211,6 @@ const featureLayers = albums.map((el, i) => {
   featureTemplate.after(layer);
   return layer;
 });
-// EXAMPLE design (not from Figma yet): a "Listen on Apple Music" link under
-// the title and artist, for albums that are on Apple Music.
-const APPLE_LINK_TOP = 134;
-featureLayers.forEach((layer, i) => {
-  const id = albums[i].dataset.appleId;
-  if (!id) return;
-  const a = document.createElement("a");
-  a.className = "feature-apple";
-  a.href = `https://music.apple.com/us/song/${id}`;
-  a.target = "_blank";
-  a.rel = "noopener";
-  a.style.top = `${APPLE_LINK_TOP}px`;
-  a.innerHTML = `Listen on Apple Music <span aria-hidden="true">↗</span>`;
-  layer.appendChild(a);
-});
-
 // Centre every other album's text on the same line as "the feeling"'s.
 function centreFeatureText() {
   ["feature-title", "feature-artist"].forEach((cls) => {
@@ -237,13 +221,6 @@ function centreFeatureText() {
       const p = layer.querySelector("." + cls);
       p.style.left = `${(mid - p.offsetWidth / 2).toFixed(3)}px`;
     });
-  });
-  // The Apple Music link sits centred under them too.
-  const t = featureTemplate.querySelector(".feature-title");
-  const mid = parseFloat(t.style.left) + t.offsetWidth / 2;
-  featureLayers.forEach((layer) => {
-    const a = layer.querySelector(".feature-apple");
-    if (a) a.style.left = `${(mid - a.offsetWidth / 2).toFixed(3)}px`;
   });
 }
 centreFeatureText();
@@ -405,7 +382,7 @@ window.addEventListener("blur", () => { mouse = null; });
 // what's under the mouse every frame makes it re-test the whole 3D player,
 // which is what made hovering stutter.
 const DISC_HIT = { x: 75.5, y: 0.4, r: 64 };                 // popped disc (Desktop - 5 spot × 0.6877)
-const TEXT_HIT = { left: -60, right: 80, top: 94, bottom: 158 }; // title + artist + Apple Music link
+const TEXT_HIT = { left: -60, right: 80, top: 94, bottom: 130 }; // title + artist
 function albumAt(mx, my) {
   for (let i = albums.length - 1; i >= 0; i--) { // later covers sit on top
     const [cx, cy] = albumPos[i];

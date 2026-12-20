@@ -491,43 +491,6 @@
 .feature-disc,
 .feature-title,
 .feature-artist { will-change: transform, opacity; }
-
-/* EXAMPLE design (not from Figma yet): "Listen on Apple Music" — a small
-   black pill in the title's Inter, rising in just after the artist. */
-.feature-apple {
-  position: absolute;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 10px 4px 11px;
-  border-radius: 999px;
-  background: #000;
-  color: #fff;
-  font-family: "Inter", system-ui, sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 14px;
-  white-space: nowrap;
-  text-decoration: none;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
-  pointer-events: none;
-}
-.feature-apple span { font-size: 10px; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
-.feature.is-featured .feature-apple {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-  transition: opacity 0.5s ease 0.65s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.65s, background-color 0.2s ease;
-}
-.feature.is-featured.is-preview .feature-apple {
-  transition: opacity 0.3s ease 0.22s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.22s, background-color 0.2s ease;
-}
-.feature-apple:hover { background: #3a2a1c; }
-.feature-apple:hover span { transform: translate(1px, -1px); }
-.feature-apple:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 .album img {
   position: absolute;
   inset: 0;
