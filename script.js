@@ -1,11 +1,14 @@
 // Scale the 1440 × 1024 design canvas to fit the window while keeping its exact proportions.
+// The aura background scales to cover the whole window instead, so there are
+// never blank bands beside or above the design, whatever the window's shape.
 const DESIGN_WIDTH = 1440;
 const DESIGN_HEIGHT = 1024;
 const stage = document.getElementById("stage");
 
 function fitStage() {
-  const scale = Math.min(window.innerWidth / DESIGN_WIDTH, window.innerHeight / DESIGN_HEIGHT);
-  stage.style.setProperty("--scale", scale);
+  const w = window.innerWidth / DESIGN_WIDTH, h = window.innerHeight / DESIGN_HEIGHT;
+  stage.style.setProperty("--scale", Math.min(w, h));
+  document.body.style.setProperty("--bg-scale", Math.max(w, h));
 }
 
 window.addEventListener("resize", fitStage);

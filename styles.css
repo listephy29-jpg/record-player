@@ -17,13 +17,14 @@ body {
 }
 
 /* Fixed-size design canvas, scaled to fit the window by script.js */
+/* Fixed, not absolute: the unscaled 1440 px box must never widen the page,
+   or phones lay the page out wider than the screen and crop the design. */
 .stage {
-  position: absolute;
+  position: fixed;
   top: 50%;
   left: 50%;
   width: 1440px;
   height: 1024px;
-  background: #ffffff;
   overflow: hidden;
   transform: translate(-50%, -50%) scale(var(--scale, 1));
   transform-origin: center center;
@@ -36,11 +37,21 @@ body {
    browser draws each blurred blob once and just glides it.
    ========================================================================== */
 .bg {
-  position: absolute;
+  position: fixed;
   inset: 0;
   overflow: hidden;
   background: #ffffff;
   pointer-events: none;
+}
+/* Figma's 1440 × 1024 frame, centred and scaled to cover the whole window
+   (--bg-scale from script.js), so the aura fills any window shape. */
+.bg-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1440px;
+  height: 1024px;
+  transform: translate(-50%, -50%) scale(var(--bg-scale, 1));
 }
 .bg-blob {
   position: absolute;

@@ -12,13 +12,15 @@
   <link rel="stylesheet" href="styles-3d.css" />
 </head>
 <body>
-  <main class="stage" id="stage">
-
-    <!-- ============ Background — Figma "background" (89:118), behind everything ============
-         Six aura blobs (Ellipse 91–96), each its own Figma export: the ellipse with
-         its layer blur (350), cropped to its blur's reach and placed where Figma
-         has it. script.js lets each drift slowly on its own path. -->
-    <div class="bg" aria-hidden="true">
+  <!-- ============ Background — Figma "background" (89:118), behind everything ============
+       Six aura blobs (Ellipse 91–96), each its own Figma export: the ellipse with
+       its layer blur (350), cropped to its blur's reach and placed where Figma
+       has it. It fills the whole window at any size: the blobs sit on a
+       1440 × 1024 canvas scaled to cover the window (script.js), so wide or
+       tall windows show more colour instead of white bands. script.js lets
+       each blob drift slowly on its own path. -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-canvas">
       <div class="bg-blob bg-blob--1" style="left:551.818px;top:-248.095px;width:1208.32px;height:1215.98px"><img src="assets/background/blob-1.svg" alt="" /></div>
       <div class="bg-blob bg-blob--2" style="left:645.261px;top:-636.267px;width:1208.32px;height:1215.98px"><img src="assets/background/blob-2.svg" alt="" /></div>
       <div class="bg-blob bg-blob--3" style="left:862.847px;top:-376.447px;width:1208.32px;height:1215.98px"><img src="assets/background/blob-3.svg" alt="" /></div>
@@ -26,6 +28,9 @@
       <div class="bg-blob bg-blob--5" style="left:-486.822px;top:301.777px;width:1222.07px;height:1202.2px"><img src="assets/background/blob-5.svg" alt="" /></div>
       <div class="bg-blob bg-blob--6" style="left:-471.856px;top:-36.787px;width:1222.07px;height:1202.2px"><img src="assets/background/blob-6.svg" alt="" /></div>
     </div>
+  </div>
+
+  <main class="stage" id="stage">
 
     <!-- ============ Screen 1 — Figma frame "Desktop - 1" (flat top view) ============ -->
     <div class="scene-flat" id="sceneFlat">
