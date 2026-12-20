@@ -1,0 +1,202 @@
+/* Values below are taken directly from the Figma file (frame "Desktop - 1", 1440 × 1024). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* Fixed-size design canvas, scaled to fit the window by script.js */
+.stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1440px;
+  height: 1024px;
+  background: #ffffff;
+  overflow: hidden;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  transform-origin: center center;
+}
+
+/* Everything is positioned in frame coordinates, relative to the turntable (Rectangle 1 at 367, 249). */
+.turntable {
+  position: absolute;
+  left: 367px;
+  top: 249px;
+  width: 705px;
+  height: 526px;
+  /* Intro: pans down from above along a smooth "ease-out bounce" curve while
+     zooming in. The bounce graph only ever lands on the resting spot and
+     rebounds upward (never past it), each rebound smaller, so it flows into
+     place at translate 0 / scale 1 — the exact Figma size — and stays still. */
+  transform-origin: center center;
+  --bounce-out: linear(
+    0 0%, 0.0021 1.7%, 0.0084 3.3%, 0.0189 5%, 0.0336 6.7%, 0.0525 8.3%,
+    0.0756 10%, 0.1029 11.7%, 0.1344 13.3%, 0.1702 15%, 0.2101 16.7%,
+    0.2542 18.3%, 0.3025 20%, 0.355 21.7%, 0.4117 23.3%, 0.4727 25%,
+    0.5378 26.7%, 0.6071 28.3%, 0.6806 30%, 0.7584 31.7%, 0.8403 33.3%,
+    0.9264 35%, 1 36.36%, 0.9488 38.3%, 0.91 40%, 0.8754 41.7%, 0.8451 43.3%,
+    0.8189 45%, 0.7969 46.7%, 0.7792 48.3%, 0.7656 50%, 0.7563 51.7%,
+    0.7511 53.3%, 0.7502 55%, 0.7534 56.7%, 0.7609 58.3%, 0.7725 60%,
+    0.7884 61.7%, 0.8084 63.3%, 0.8327 65%, 0.8611 66.7%, 0.8938 68.3%,
+    0.9306 70%, 0.9717 71.7%, 1 72.73%, 0.9727 75%, 0.9576 76.7%,
+    0.9467 78.3%, 0.94 80%, 0.9375 81.7%, 0.9392 83.3%, 0.9452 85%,
+    0.9553 86.7%, 0.9696 88.3%, 0.9881 90%, 1 90.91%, 0.9878 93.3%,
+    0.9845 95%, 0.9855 96.7%, 0.9906 98.3%, 1 100%
+  );
+  animation:
+    tt-pan 1.3s ease-out 0.2s both,
+    tt-zoom 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both,
+    tt-fade 0.4s ease-out 0.2s both;
+  animation-timing-function: var(--bounce-out), cubic-bezier(0.22, 1, 0.36, 1), ease-out;
+}
+
+/* Pan on the Y axis only — its bounce comes from the --bounce-out curve. */
+@keyframes tt-pan {
+  from { translate: 0 -160px; }
+  to   { translate: 0 0; }
+}
+
+/* Zoom only grows (never overshoots) on its own smooth curve. */
+@keyframes tt-zoom {
+  from { scale: 0.4; }
+  to   { scale: 1; }
+}
+
+@keyframes tt-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turntable {
+    animation: none;
+  }
+}
+
+.turntable > *,
+.record > *,
+.tonearm > * {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+/* Rectangle 1 — two diamond gradients */
+.plinth {
+  left: 0;
+  top: 0;
+  width: 705px;
+  height: 526px;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 705 526' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><g transform='matrix(0.15919 12.85 -30.337 0.45418 350.91 397.5)' opacity='0.20000000298023224'><rect height='220.94' width='386.14' fill='url(%23grad)' id='quad' shape-rendering='crispEdges'/><use href='%23quad' transform='scale(1 -1)'/><use href='%23quad' transform='scale(-1 1)'/><use href='%23quad' transform='scale(-1 -1)'/></g><defs><linearGradient id='grad' gradientUnits='userSpaceOnUse' x2='5' y2='5'><stop stop-color='rgba(73,57,43,1)' offset='0'/><stop stop-color='rgba(99,77,58,1)' offset='0.25'/><stop stop-color='rgba(124,97,73,1)' offset='0.5'/><stop stop-color='rgba(175,137,103,1)' offset='1'/></linearGradient></defs></svg>"),
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 705 526' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><g transform='matrix(-0.045484 26.3 -115.09 -0.24054 352.95 263)' opacity='1'><rect height='58.263' width='190.03' fill='url(%23grad)' id='quad' shape-rendering='crispEdges'/><use href='%23quad' transform='scale(1 -1)'/><use href='%23quad' transform='scale(-1 1)'/><use href='%23quad' transform='scale(-1 -1)'/></g><defs><linearGradient id='grad' gradientUnits='userSpaceOnUse' x2='5' y2='5'><stop stop-color='rgba(175,137,103,1)' offset='0'/><stop stop-color='rgba(124,97,73,1)' offset='0.5'/><stop stop-color='rgba(99,77,58,1)' offset='0.75'/><stop stop-color='rgba(73,57,43,1)' offset='1'/></linearGradient></defs></svg>");
+  background-size: 100% 100%;
+}
+
+/* Record — bounding box of Ellipse 1 (404, 290, 443 × 443) */
+.record {
+  left: 37px;   /* 404 - 367 */
+  top: 41px;    /* 290 - 249 */
+  width: 443px;
+  height: 443px;
+}
+
+.record__ring--1 { left: 0;    top: 0;    width: 443px; height: 443px; } /* 404, 290 */
+.record__ring--2 { left: 21px; top: 21px; width: 402px; height: 402px; } /* 425, 311 */
+.record__ring--3 { left: 54px; top: 54px; width: 335px; height: 335px; } /* 458, 344 */
+.record__ring--4 { left: 73px; top: 73px; width: 297px; height: 297px; } /* 477, 363 */
+.record__ring--5 { left: 100px; top: 100px; width: 244px; height: 244px; } /* 504, 390 */
+.record__spindle { left: 210px; top: 210px; width: 24px; height: 24px; } /* 614, 500 */
+
+/* Ellipse 6 (399, 694) */
+.knob {
+  left: 32px;
+  top: 445px;
+  width: 52px;
+  height: 52px;
+}
+
+/* Tonearm — bounding box from Ellipse 7 (940, 268) down to Rectangle 5 bottom (≈755.9) */
+.tonearm {
+  left: 573px;  /* 940 - 367 */
+  top: 19px;    /* 268 - 249 */
+  width: 103px;
+  height: 488px;
+}
+
+/* Ellipse 7 (940, 268) */
+.tonearm__base { left: 0; top: 0; width: 103px; height: 103px; }
+
+/* Rectangle 2 (970, 298, 44 × 44, r 10) */
+.tonearm__pivot {
+  left: 30px;
+  top: 30px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 44 44' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(0.051163 3.4279 -3.4279 0.051163 22 22)'><stop stop-color='rgba(63,63,63,1)' offset='0'/><stop stop-color='rgba(47,47,47,1)' offset='0.25'/><stop stop-color='rgba(31,31,31,1)' offset='0.5'/><stop stop-color='rgba(16,16,16,1)' offset='0.75'/><stop stop-color='rgba(8,8,8,1)' offset='0.875'/><stop stop-color='rgba(0,0,0,1)' offset='1'/></radialGradient></defs></svg>");
+  background-size: 100% 100%;
+}
+
+/* Rectangle 3 (984, 341, 16 × 291) */
+.tonearm__arm {
+  left: 44px;
+  top: 73px;
+  width: 16px;
+  height: 291px;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 16 291' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(0.018605 22.671 -1.2465 0.33837 8 145.5)'><stop stop-color='rgba(63,63,63,1)' offset='0'/><stop stop-color='rgba(47,47,47,1)' offset='0.25'/><stop stop-color='rgba(31,31,31,1)' offset='0.5'/><stop stop-color='rgba(16,16,16,1)' offset='0.75'/><stop stop-color='rgba(8,8,8,1)' offset='0.875'/><stop stop-color='rgba(0,0,0,1)' offset='1'/></radialGradient></defs></svg>");
+  background-size: 100% 100%;
+}
+
+/* Rectangle 4 (972, 632, 39 × 28, r 10) */
+.tonearm__collar {
+  left: 32px;
+  top: 364px;
+  width: 39px;
+  height: 28px;
+  border-radius: 10px;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 39 28' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(0.045349 2.1814 -3.0384 0.032558 19.5 14)'><stop stop-color='rgba(63,63,63,1)' offset='0'/><stop stop-color='rgba(47,47,47,1)' offset='0.25'/><stop stop-color='rgba(31,31,31,1)' offset='0.5'/><stop stop-color='rgba(16,16,16,1)' offset='0.75'/><stop stop-color='rgba(8,8,8,1)' offset='0.875'/><stop stop-color='rgba(0,0,0,1)' offset='1'/></radialGradient></defs></svg>");
+  background-size: 100% 100%;
+}
+
+/* Rectangle 5 — node at (962, 652, 71.072 × 103.884); vector inset 0 / 2.66% / 1.57% / 2.3% */
+.tonearm__head {
+  left: 23.6347px;  /* 962 - 940 + 71.072 × 2.3% */
+  top: 384px;       /* 652 - 268 */
+  width: 67.5458px;
+  height: 102.25px;
+}
+
+/* Ellipse 9 (973, 731) and Ellipse 10 (988, 737) */
+.tonearm__screw { width: 7px; height: 7px; }
+.tonearm__screw--1 { left: 33px; top: 463px; }
+.tonearm__screw--2 { left: 48px; top: 469px; }
+
+/* Rectangle 6 — linear gradient #D9D9D9 20% → #6E6E6E 20% with Figma "Glass" effect
+   (frost 12, refraction 0.72, depth 14, light angle 10°, intensity 0.8, dispersion 0.58).
+   CSS has no native glass/refraction; frost is reproduced with a backdrop blur and the
+   lit edge with a soft inset highlight. */
+.glass {
+  left: 0;
+  top: 0;
+  width: 705px;
+  height: 526px;
+  background-image: linear-gradient(to bottom, rgba(217, 217, 217, 0.2), rgba(110, 110, 110, 0.2));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    inset 1px 1px 1px rgba(255, 255, 255, 0.35),
+    inset -1px -1px 1px rgba(0, 0, 0, 0.15);
+}

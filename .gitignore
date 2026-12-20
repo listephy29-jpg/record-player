@@ -1,0 +1,6 @@
+# The full songs stay on this computer only: the hosted site plays the
+# official Apple Music previews instead.
+assets/music/
+
+# Claude Code's local settings
+.claude/

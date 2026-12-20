@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="120" height="118" viewBox="0 0 120 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Pivot contact shadow" cx="60" cy="59" rx="60" ry="59" fill="url(#paint0_radial_0_21)"/>
+<defs>
+<radialGradient id="paint0_radial_0_21" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 59) scale(60 59)">
+<stop stop-color="#130D09" stop-opacity="0.44"/>
+<stop offset="0.89" stop-color="#130D09" stop-opacity="0.33"/>
+<stop offset="1" stop-color="#130D09" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

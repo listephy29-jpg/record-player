@@ -1,0 +1,544 @@
+/* ==========================================================================
+   Screen 2 — Figma frame "Desktop - 3": 3D record player
+   All geometry, gradients and 3D transforms are taken from the Figma file.
+   Figma's 3D scene uses no perspective (orthographic), so none is set here.
+   ========================================================================== */
+
+.scene-flat,
+.scene-3d {
+  position: absolute;
+  inset: 0;
+}
+
+/* Generic 3D helpers */
+.scene-3d .abs,
+.scene-3d .f {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+.scene-3d .p { transform-style: preserve-3d; }
+.scene-3d .f { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* 7:101 — positioned box that centers the tilted player */
+.p3-wrap {
+  position: absolute;
+  left: 243.48px;
+  top: 262.85px;
+  width: 730.542px;
+  height: 560.763px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+.p3-tilt {
+  flex: none;
+  transform-style: preserve-3d;
+  transform: rotate(2.88deg);
+}
+/* Mouse-follow layer: script.js sets its rotation; it is identity at rest,
+   so the resting pose is exactly the Figma one. */
+.p3-mouse {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.p3-player {
+  position: relative;
+  width: 705px;
+  height: 526px;
+  transform-style: preserve-3d;
+  transform: rotateX(2.478deg) rotateY(-3.357deg) rotateZ(-1.804deg);
+}
+.p3-prism {
+  position: absolute;
+  left: 112.5px;
+  top: 22px;
+  width: 705px;
+  height: 526px;
+  transform-style: preserve-3d;
+  transform: rotateX(60deg) rotateY(-4deg) rotateZ(28deg);
+}
+.deck { transform-style: preserve-3d; }
+
+/* ---------- Wood (same diamond gradients as screen 1, per face size) ---------- */
+.wood-top {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 705 526' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><g transform='matrix(0.15919 12.85 -30.337 0.45418 350.91 397.5)' opacity='0.20000000298023224'><rect height='220.94' width='386.14' fill='url(%23grad)' id='quad' shape-rendering='crispEdges'/><use href='%23quad' transform='scale(1 -1)'/><use href='%23quad' transform='scale(-1 1)'/><use href='%23quad' transform='scale(-1 -1)'/></g><defs><linearGradient id='grad' gradientUnits='userSpaceOnUse' x2='5' y2='5'><stop stop-color='rgba(73,57,43,1)' offset='0'/><stop stop-color='rgba(99,77,58,1)' offset='0.25'/><stop stop-color='rgba(124,97,73,1)' offset='0.5'/><stop stop-color='rgba(175,137,103,1)' offset='1'/></linearGradient></defs></svg>"),
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 705 526' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><g transform='matrix(-0.045484 26.3 -115.09 -0.24054 352.95 263)' opacity='1'><rect height='58.263' width='190.03' fill='url(%23grad)' id='quad' shape-rendering='crispEdges'/><use href='%23quad' transform='scale(1 -1)'/><use href='%23quad' transform='scale(-1 1)'/><use href='%23quad' transform='scale(-1 -1)'/></g><defs><linearGradient id='grad' gradientUnits='userSpaceOnUse' x2='5' y2='5'><stop stop-color='rgba(175,137,103,1)' offset='0'/><stop stop-color='rgba(124,97,73,1)' offset='0.5'/><stop stop-color='rgba(99,77,58,1)' offset='0.75'/><stop stop-color='rgba(73,57,43,1)' offset='1'/></linearGradient></defs></svg>");
+  background-size: 100% 100%;
+}
+.wood-long { /* Rear / Front panels, 705 × 100 */
+  background-image:
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 705 100' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><g transform='matrix(0.15919 2.443 -30.337 0.086346 350.91 75.57)' opacity='0.20000000298023224'><rect height='220.94' width='386.14' fill='url(%23grad)' id='quad' shape-rendering='crispEdges'/><use href='%23quad' transform='scale(1 -1)'/><use href='%23quad' transform='scale(-1 1)'/><use href='%23quad' transform='scale(-1 -1)'/></g><defs><linearGradient id='grad' gradientUnits='userSpaceOnUse' x2='5' y2='5'><stop stop-color='rgba(73,57,43,1)' offset='0'/><stop stop-color='rgba(99,77,58,1)' offset='0.25'/><stop stop-color='rgba(124,97,73,1)' offset='0.5'/><stop stop-color='rgba(175,137,103,1)' offset='1'/></linearGradient></defs></svg>"),
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 705 100' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><g transform='matrix(-0.045484 5 -115.09 -0.045729 352.95 50)' opacity='1'><rect height='58.263' width='190.03' fill='url(%23grad)' id='quad' shape-rendering='crispEdges'/><use href='%23quad' transform='scale(1 -1)'/><use href='%23quad' transform='scale(-1 1)'/><use href='%23quad' transform='scale(-1 -1)'/></g><defs><linearGradient id='grad' gradientUnits='userSpaceOnUse' x2='5' y2='5'><stop stop-color='rgba(175,137,103,1)' offset='0'/><stop stop-color='rgba(124,97,73,1)' offset='0.5'/><stop stop-color='rgba(99,77,58,1)' offset='0.75'/><stop stop-color='rgba(73,57,43,1)' offset='1'/></linearGradient></defs></svg>");
+  background-size: 100% 100%;
+}
+.wood-short { /* Left / Right panels, 526 × 100 */
+  background-image:
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 526 100' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><g transform='matrix(0.11877 2.443 -22.635 0.086346 261.81 75.57)' opacity='0.20000000298023224'><rect height='220.94' width='386.14' fill='url(%23grad)' id='quad' shape-rendering='crispEdges'/><use href='%23quad' transform='scale(1 -1)'/><use href='%23quad' transform='scale(-1 1)'/><use href='%23quad' transform='scale(-1 -1)'/></g><defs><linearGradient id='grad' gradientUnits='userSpaceOnUse' x2='5' y2='5'><stop stop-color='rgba(73,57,43,1)' offset='0'/><stop stop-color='rgba(99,77,58,1)' offset='0.25'/><stop stop-color='rgba(124,97,73,1)' offset='0.5'/><stop stop-color='rgba(175,137,103,1)' offset='1'/></linearGradient></defs></svg>"),
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 526 100' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><g transform='matrix(-0.033935 5 -85.871 -0.045729 263.34 50)' opacity='1'><rect height='58.263' width='190.03' fill='url(%23grad)' id='quad' shape-rendering='crispEdges'/><use href='%23quad' transform='scale(1 -1)'/><use href='%23quad' transform='scale(-1 1)'/><use href='%23quad' transform='scale(-1 -1)'/></g><defs><linearGradient id='grad' gradientUnits='userSpaceOnUse' x2='5' y2='5'><stop stop-color='rgba(175,137,103,1)' offset='0'/><stop stop-color='rgba(124,97,73,1)' offset='0.5'/><stop stop-color='rgba(99,77,58,1)' offset='0.75'/><stop stop-color='rgba(73,57,43,1)' offset='1'/></linearGradient></defs></svg>");
+  background-size: 100% 100%;
+}
+
+/* ---------- Tonearm parts ---------- */
+.bearing-cap {
+  border-radius: 10px;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 44 44' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(0.051163 3.4279 -3.4279 0.051163 22 22)'><stop stop-color='rgba(63,63,63,1)' offset='0'/><stop stop-color='rgba(47,47,47,1)' offset='0.25'/><stop stop-color='rgba(31,31,31,1)' offset='0.5'/><stop stop-color='rgba(16,16,16,1)' offset='0.75'/><stop stop-color='rgba(8,8,8,1)' offset='0.875'/><stop stop-color='rgba(0,0,0,1)' offset='1'/></radialGradient></defs></svg>");
+  background-size: 100% 100%;
+}
+/* Swinging part of the tonearm: same box as its group, turning round the
+   bearing centre. Pressing it (while the case is open) plays / stops. */
+.tonearm-swing {
+  left: 0;
+  top: 0;
+  width: 135px;
+  height: 504px;
+  transform-origin: 68px 58px;
+}
+.stage.is-open #tonearm3d,
+.stage.is-open #powerKnob { cursor: pointer; }
+/* Power knob: a quarter turn clockwise when the motor is on. */
+.knob-turn {
+  left: 0;
+  top: 0;
+  width: 68px;
+  height: 68px;
+  transform-origin: 34px 34px;
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+#powerKnob.is-on .knob-turn { transform: rotateZ(90deg); }
+#powerKnob.is-pressed .knob-turn { transform: translateZ(-3px) rotateZ(var(--knob-turn, 0deg)); transition-duration: 0.12s; }
+#powerKnob.is-on.is-pressed .knob-turn { --knob-turn: 90deg; }
+.tube {
+  left: 60px;
+  top: 79px;
+  width: 16px;
+  height: 291px;
+  border-radius: 6px;
+  background-image: linear-gradient(90deg, rgb(28, 32, 35) 0%, rgb(64, 71, 78) 27%, rgb(108, 116, 122) 50%, rgb(57, 63, 69) 74%, rgb(27, 31, 35) 100%);
+}
+.coupler {
+  left: 48px;
+  top: 370px;
+  width: 39px;
+  height: 28px;
+  border-radius: 5px;
+  background-image: linear-gradient(90deg, rgb(23, 25, 26) 0%, rgb(44, 48, 51) 30%, rgb(66, 72, 78) 48%, rgb(38, 41, 44) 73%, rgb(19, 21, 23) 100%);
+}
+.coupler--top {
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 39 28' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(0.045349 2.1814 -3.0384 0.032558 19.5 14)'><stop stop-color='rgba(63,63,63,1)' offset='0'/><stop stop-color='rgba(47,47,47,1)' offset='0.25'/><stop stop-color='rgba(31,31,31,1)' offset='0.5'/><stop stop-color='rgba(16,16,16,1)' offset='0.75'/><stop stop-color='rgba(8,8,8,1)' offset='0.875'/><stop stop-color='rgba(0,0,0,1)' offset='1'/></radialGradient></defs></svg>");
+  background-size: 100% 100%;
+}
+.headshell {
+  left: 38px;
+  top: 390px;
+  width: 71.072px;
+  height: 103.884px;
+}
+.headshell img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  left: 2.3%;   /* = 1.6347px */
+  top: 0;
+  width: 67.5458px;
+  height: 102.25px;
+}
+.stylus-housing,
+.cartridge {
+  left: 50px;
+  top: 461px;
+  width: 24px;
+  height: 26px;
+  border-radius: 3px;
+}
+.stylus-housing {
+  background-image: linear-gradient(to right, #15382c 0%, #386a53 48%, #173227 100%);
+}
+.cartridge {
+  background-image: linear-gradient(90deg, rgb(23, 25, 26) 0%, rgb(44, 48, 51) 30%, rgb(66, 72, 78) 48%, rgb(38, 41, 44) 73%, rgb(19, 21, 23) 100%);
+}
+
+/* ---------- Dust cover — radial #CBCBCB → #FFFFFF at 20%, Figma "Glass" effect
+   (same settings as screen 1's overlay; frost reproduced with a backdrop blur). ---------- */
+.cover {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  background-size: 100% 100%;
+  /* lit glass edge (Figma Glass: light angle 10°, intensity 0.8) */
+  box-shadow:
+    inset 1px 1px 1px rgba(255, 255, 255, 0.35),
+    inset -1px -1px 1px rgba(0, 0, 0, 0.15);
+}
+/* Dust cover hinge — closed: Figma "Desktop - 3" (10:258), open: "Desktop - 7" (56:375).
+   Opens on click (script.js toggles .is-open on the stage). */
+.cover-group {
+  transform-origin: 50% 0%;
+  transform: translate3d(0px, 0px, 0px) rotateX(0deg);
+  transition: transform var(--cover-duration, 1.4s) cubic-bezier(0.65, 0, 0.35, 1);
+}
+/* Open: the group sits at (-44.717, 6.255) instead of (-50, -50) — i.e. shifted
+   (5.283, 56.255) — then translateZ(-17px) rotateX(44deg) about its rear edge. */
+.stage.is-open .cover-group {
+  transform: translate3d(5.283px, 56.255px, -17px) rotateX(44deg);
+}
+/* In the open frame the cover panels show both sides (backface visible). */
+.stage.is-open .cover {
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+}
+/* Performance: once the lid has finished opening there is only the white
+   page behind it, so its frosted blur looks exactly the same switched off —
+   and a live backdrop blur on tilted 3D panels is redrawn every frame
+   anything moves (it cut the album screen to ~17 fps). It comes back the
+   moment the lid starts to close (script.js toggles .is-cover-up). */
+.stage.is-cover-up .cover {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.stage.is-ready { cursor: pointer; }
+
+.cover--top {
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 705 526' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.20000000298023224'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(2.1584e-15 26.3 -26.3 2.8422e-15 352.5 263)'><stop stop-color='rgba(203,203,203,1)' offset='0'/><stop stop-color='rgba(255,255,255,1)' offset='1'/></radialGradient></defs></svg>");
+}
+.cover--long {
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 705 100' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.20000000298023224'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(2.1584e-15 5 -26.3 5.4034e-16 352.5 50)'><stop stop-color='rgba(203,203,203,1)' offset='0'/><stop stop-color='rgba(255,255,255,1)' offset='1'/></radialGradient></defs></svg>");
+}
+.cover--short {
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 100 526' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.20000000298023224'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(3.0616e-16 26.3 -3.7305 2.8422e-15 50 263)'><stop stop-color='rgba(203,203,203,1)' offset='0'/><stop stop-color='rgba(255,255,255,1)' offset='1'/></radialGradient></defs></svg>");
+}
+
+/* ==========================================================================
+   Transition: screen 1 (flat) → screen 2 (3D)
+   Before: the 3D model sits in a flat, top-down pose lined up with screen 1's
+   turntable (deck top-left at 367, 249) and is hidden.
+   .is-3d: screen 1 fades out while every rotation eases to its Figma value,
+   so the camera appears to tilt round into the 3D view.
+   ========================================================================== */
+.scene-3d { opacity: 0; }
+
+.stage:not(.is-3d) .p3-wrap   { transform: translate(-1.751px, -53.2315px); }
+.stage:not(.is-3d) .p3-tilt   { transform: rotate(0deg); }
+.stage:not(.is-3d) .p3-player { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+.stage:not(.is-3d) .p3-prism  { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+
+.p3-wrap,
+.p3-tilt,
+.p3-player,
+.p3-prism {
+  transition: transform var(--to3d-duration, 2.2s) cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* No crossfade through the white background: the 3D model appears at full
+   opacity *underneath* the flat turntable (it starts in the same flat pose),
+   and only the flat layer on top fades away as the camera starts to turn. */
+.scene-flat { z-index: 2; transition: opacity 0.6s ease-out; }
+.scene-3d   { z-index: 1; }
+.stage.is-3d .scene-flat { opacity: 0; pointer-events: none; } /* let clicks reach the 3D player */
+.stage.is-3d .scene-3d   { opacity: 1; }
+
+/* ==========================================================================
+   Records button (bottom right) — shown while the case is open
+   ========================================================================== */
+/* Box = Figma "album button icon" (100 × 77), centred where the earlier
+   button sat (centre 1361, 963.466). */
+.records-button {
+  position: absolute;
+  left: 1311px;
+  top: 924.966px;
+  width: 100px;
+  height: 77px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  z-index: 3;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+.records-button img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+/* "album button icon blur" (92:253): its blur spreads past the 100 × 77 group —
+   render bounds start (−6.781, −6.739); the 3× export is 342 × 272 px. */
+.records-button__icon-blur {
+  left: -6.781px;
+  top: -6.739px;
+  width: 114px;
+  height: 90.667px;
+}
+/* "album button icon" (92:241): 100 × 77, no blur. */
+.records-button__icon {
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 77px;
+}
+/* Hover: the art glides up while the sharp icon comes in over the blurred one,
+   focusing as it arrives. Both icons are Figma's solid renders (white backing,
+   same as the page), and the blurred one stays fully solid underneath until
+   the sharp one is all the way in, so nothing goes see-through mid-way (no
+   washed-out flash). At rest and fully hovered the two Figma icons show
+   exactly as designed. */
+.records-button__art {
+  position: absolute;
+  inset: 0;
+  --records-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  transition: transform 0.6s var(--records-ease);
+  will-change: transform, opacity;
+}
+.records-button__art--blurred { transition: transform 0.6s var(--records-ease), opacity 0s; }
+.records-button__art--sharp {
+  opacity: 0;
+  filter: blur(2px);
+  transition: transform 0.6s var(--records-ease), opacity 0.45s var(--records-ease), filter 0.45s var(--records-ease);
+}
+.records-button:hover .records-button__art,
+.records-button:focus-visible .records-button__art {
+  transform: translateY(var(--records-hover-lift, -10px));
+}
+/* Only once the sharp icon is fully in does the blurred one clear away (its
+   soft edge reaches a few px past the sharp icon, so it eases off). */
+.records-button:hover .records-button__art--blurred,
+.records-button:focus-visible .records-button__art--blurred {
+  opacity: 0;
+  transition: transform 0.6s var(--records-ease), opacity 0.2s ease 0.4s;
+}
+.records-button:hover .records-button__art--sharp,
+.records-button:focus-visible .records-button__art--sharp { opacity: 1; filter: none; }
+
+.stage.is-open .records-button {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease 0.8s, visibility 0s linear 0.8s;
+}
+.records-button:focus-visible {
+  outline: 2px solid #49392b;
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   Gallery — Figma "Desktop - 4": the record player slides right and the
+   album ring spins in from the left (album motion is driven by script.js).
+   Player: Desktop - 7 (266.43, 325) → Desktop - 4 (539.43, 368). The open
+   pose already sits at Desktop - 7 minus (-3.477, 62.153), so the slide is
+   (273 − 3.477, 43 + 62.153).
+   ========================================================================== */
+.scene-3d {
+  translate: 0 0;
+  transition: translate var(--gallery-duration, 1.4s) cubic-bezier(0.65, 0, 0.35, 1);
+}
+.stage.is-gallery .scene-3d { translate: 269.523px 105.153px; }
+
+.gallery {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  visibility: hidden;
+}
+.stage.is-gallery .gallery,
+.gallery.is-animating { visibility: visible; }
+
+.album {
+  position: absolute;
+  z-index: 1;
+  border-radius: 15px;
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.stage.is-gallery .album {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;  /* touch drags turn the wheel instead of scrolling */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.album img { -webkit-user-drag: none; user-drag: none; }
+.gallery.is-dragging,
+.gallery.is-dragging .album { cursor: grabbing; }
+
+.feature {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 0;
+}
+.feature-scale {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: scale(0.6877);
+  transform-origin: 0 0;
+}
+.feature.is-featured .feature-disc,
+.feature.is-featured .feature-title,
+.feature.is-featured .feature-artist { pointer-events: auto; }
+
+/* Desktop - 5: an album picked ("the feeling" is the Figma example). The disc tucks behind the cover, then
+   rolls out to the right; title + artist (Inter 15px, bold / medium) rise in. */
+.feature-disc {
+  position: absolute;
+  z-index: 0;
+  opacity: 0;
+  transform: translateX(-126.29px) rotate(-200deg);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease 0.15s;
+}
+/* Group 2 image inset −2.59% / −3.6% / −2.79% / −1.78% of 186.071 */
+.feature-disc img {
+  position: absolute;
+  left: -3.312px;
+  top: -4.819px;
+  width: 196.09px;
+  height: 196.09px;
+  max-width: none;
+  display: block;
+}
+/* The other albums' discs (Figma "<song> disc" groups, 160 × 160, no blur
+   overhang) fill the disc box exactly. */
+.feature-disc img.feature-disc__own {
+  left: 0;
+  top: 0;
+  width: 186.071px;
+  height: 186.071px;
+}
+/* Desktop - 6: the selected disc on the platter, and the copy that flies
+   there from beside its cover. Both lay the disc art out exactly like the
+   gallery disc: "the feeling" with its blur overhang (inset −2.59% / −3.6% /
+   −2.79% / −1.78%), the other albums' discs filling the box. */
+.p3-record {
+  opacity: 0;
+  pointer-events: none;
+}
+.p3-record.is-on { opacity: 1; transition: none; }
+.p3-record img,
+.disc-flyer img {
+  position: absolute;
+  left: -1.78%;
+  top: -2.59%;
+  width: 105.38%;
+  height: 105.38%;
+  max-width: none;
+  display: block;
+}
+.p3-record img.feature-disc__own,
+.disc-flyer img.feature-disc__own { left: 0; top: 0; width: 100%; height: 100%; }
+.disc-flyer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 186.071px;
+  height: 186.071px;
+  transform-origin: 0 0;
+  pointer-events: none;
+  z-index: 50;
+  will-change: transform;
+}
+/* An old record flying back to its album sits in the album layer, above the
+   tucked-away discs but under the covers, so it slides in behind its cover. */
+.disc-flyer--return { position: absolute; z-index: 0; }
+/* While its disc is on the player, an album's own disc stays tucked away. */
+.feature.is-playing .feature-disc { opacity: 0 !important; transition: none !important; }
+
+.feature-title,
+.feature-artist {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: normal;
+  color: #000;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.feature-title  { font-weight: 700; }
+.feature-artist { font-weight: 500; }
+
+.feature.is-featured .feature-disc {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.9s cubic-bezier(0.34, 1.35, 0.64, 1), opacity 0.15s ease;
+}
+.feature.is-featured .feature-title,
+.feature.is-featured .feature-artist {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s ease 0.45s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+.feature.is-featured .feature-artist { transition-delay: 0.55s; }
+
+/* Hover preview: same pop, but quicker and without the springy overshoot so
+   it keeps up with the mouse; the text follows almost straight away. */
+.feature.is-featured.is-preview .feature-disc {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.12s ease;
+}
+.feature.is-featured.is-preview .feature-title,
+.feature.is-featured.is-preview .feature-artist {
+  transition: opacity 0.3s ease 0.1s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+.feature.is-featured.is-preview .feature-artist { transition-delay: 0.16s; }
+.feature-disc,
+.feature-title,
+.feature-artist { will-change: transform, opacity; }
+
+/* EXAMPLE design (not from Figma yet): "Listen on Apple Music" — a small
+   black pill in the title's Inter, rising in just after the artist. */
+.feature-apple {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px 4px 11px;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  white-space: nowrap;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  pointer-events: none;
+}
+.feature-apple span { font-size: 10px; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.feature.is-featured .feature-apple {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity 0.5s ease 0.65s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.65s, background-color 0.2s ease;
+}
+.feature.is-featured.is-preview .feature-apple {
+  transition: opacity 0.3s ease 0.22s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.22s, background-color 0.2s ease;
+}
+.feature-apple:hover { background: #3a2a1c; }
+.feature-apple:hover span { transform: translate(1px, -1px); }
+.feature-apple:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+.album img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  max-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p3-wrap, .p3-tilt, .p3-player, .p3-prism, .cover-group,
+  .scene-flat, .scene-3d { transition: none; }
+}
