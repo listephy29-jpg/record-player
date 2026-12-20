@@ -1064,18 +1064,20 @@ if (reduceMotion || introAnimations.length === 0) {
 // ---- Background flow (Figma "background", 89:118) ----
 // The six aura blobs drift slowly and never stop: each one's position, turn
 // and size follow two long, gently overlapping waves with different lengths
-// (about 45–90 s), so the colours keep melting into new shapes without
-// ever visibly looping or pausing. Every blob starts at its Figma position
-// and the motion eases in over the first few seconds.
+// (about 20–60 s), roaming a few hundred px across the page (the top-right
+// blobs drift down-left and the bottom-left ones up-right, so the colours
+// cross and mix), melting into new shapes without ever visibly looping or
+// pausing. Every blob starts at its Figma position and the motion eases in
+// over the first few seconds.
 const BG_EASE_IN_S = 6;
 // [x amplitudes, x periods, y amplitudes, y periods, turn (deg), turn period, swell, swell period]
 const BG_FLOWS = [
-  { x: [150, 60], px: [71, 29], y: [110, 50], py: [53, 37], r: 18, pr: 83, s: 0.07, ps: 47 },  // Ellipse 91
-  { x: [130, 55], px: [83, 34], y: [120, 40], py: [61, 26], r: -15, pr: 97, s: 0.08, ps: 59 }, // Ellipse 92
-  { x: [170, 50], px: [59, 31], y: [100, 60], py: [77, 41], r: 22, pr: 71, s: 0.06, ps: 43 },  // Ellipse 93
-  { x: [160, 45], px: [67, 27], y: [120, 55], py: [89, 35], r: -20, pr: 79, s: 0.07, ps: 53 }, // Ellipse 94
-  { x: [140, 65], px: [91, 38], y: [130, 45], py: [57, 32], r: 16, pr: 101, s: 0.08, ps: 61 }, // Ellipse 95
-  { x: [150, 50], px: [63, 33], y: [140, 50], py: [73, 28], r: -18, pr: 67, s: 0.06, ps: 49 }, // Ellipse 96
+  { x: [-340, 110], px: [47, 19], y: [260, 90], py: [37, 23], r: 35, pr: 53, s: 0.12, ps: 29 },  // Ellipse 91
+  { x: [-300, 120], px: [53, 22], y: [300, 80], py: [43, 17], r: -30, pr: 61, s: 0.14, ps: 31 }, // Ellipse 92
+  { x: [-380, 100], px: [41, 21], y: [240, 110], py: [49, 26], r: 40, pr: 47, s: 0.1, ps: 27 },  // Ellipse 93
+  { x: [360, 90], px: [43, 18], y: [-280, 100], py: [57, 24], r: -38, pr: 51, s: 0.12, ps: 33 }, // Ellipse 94
+  { x: [320, 130], px: [59, 25], y: [-320, 90], py: [39, 20], r: 32, pr: 67, s: 0.14, ps: 37 },  // Ellipse 95
+  { x: [340, 100], px: [45, 21], y: [-300, 100], py: [51, 18], r: -34, pr: 43, s: 0.1, ps: 31 }, // Ellipse 96
 ];
 const bgBlobs = [...document.querySelectorAll(".bg-blob")];
 const wave = (t, amps, periods) =>
@@ -1101,8 +1103,8 @@ if (!reduceMotion) {
 
 // ---- Instruction text (Figma Desktop - 1, 3, 4, 8, 9) ----
 // One line at a time, for what's on screen. Each fades in, stays up long
-// enough to read, then fades out by itself (see .hint in styles-3d.css). It
-// comes back if you reach that screen again.
+// enough to read, then fades out by itself (see .hint in styles-3d.css).
+// Each line shows only once per visit.
 //   welcome  intro and the turn into 3D           (Desktop - 1)
 //   open     3D player, lid shut                  (Desktop - 3)
 //   browse   albums open                          (Desktop - 4)
@@ -1131,15 +1133,26 @@ const HINT_FADE_IN_MS = 1000;      // .hint.is-shown's delay + fade
 const readingTime = (el) =>
   Math.max(HINT_MIN_MS, el.textContent.trim().split(/\s+/).length * HINT_MS_PER_WORD + HINT_NOTICE_MS);
 
-let hintKey = null, hintTimer = 0;
+// Each line shows once per visit. It counts as seen once it has fully faded
+// in; a line cut off sooner (the screen changed straight away) can still
+// come back the next time its screen is reached.
+const hintsSeen = new Set();
+let hintKey = null, hintTimer = 0, hintShownAt = 0;
 function updateHint() {
-  const key = currentHint();
-  if (key === hintKey) return;     // same screen: let its line run its course
-  hintKey = key;
+  const found = currentHint();
+  if (found === hintKey) return;   // same screen: let its line run its course
+  if (hintKey && performance.now() - hintShownAt >= HINT_FADE_IN_MS) hintsSeen.add(hintKey);
+  const key = found && !hintsSeen.has(found) ? found : null;
+  hintKey = found;
   clearTimeout(hintTimer);
   for (const [k, el] of Object.entries(hints)) el.classList.toggle("is-shown", k === key);
-  if (key) hintTimer = setTimeout(() => hints[key].classList.remove("is-shown"),
-    HINT_FADE_IN_MS + readingTime(hints[key]));
+  if (key) {
+    hintShownAt = performance.now();
+    hintTimer = setTimeout(() => { hints[key].classList.remove("is-shown"); hintsSeen.add(key); },
+      HINT_FADE_IN_MS + readingTime(hints[key]));
+  } else {
+    hintShownAt = Infinity;        // nothing new went up on this screen
+  }
 }
 function markBrowsed() {
   if (browsed) return;
