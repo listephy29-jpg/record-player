@@ -1060,3 +1060,103 @@ if (reduceMotion || introAnimations.length === 0) {
     setTimeout(goTo3D, PAUSE_BEFORE_3D_MS);
   });
 }
+
+// ---- Background flow (Figma "background", 89:118) ----
+// The six aura blobs drift slowly and never stop: each one's position, turn
+// and size follow two long, gently overlapping waves with different lengths
+// (about 45–90 s), so the colours keep melting into new shapes without
+// ever visibly looping or pausing. Every blob starts at its Figma position
+// and the motion eases in over the first few seconds.
+const BG_EASE_IN_S = 6;
+// [x amplitudes, x periods, y amplitudes, y periods, turn (deg), turn period, swell, swell period]
+const BG_FLOWS = [
+  { x: [150, 60], px: [71, 29], y: [110, 50], py: [53, 37], r: 18, pr: 83, s: 0.07, ps: 47 },  // Ellipse 91
+  { x: [130, 55], px: [83, 34], y: [120, 40], py: [61, 26], r: -15, pr: 97, s: 0.08, ps: 59 }, // Ellipse 92
+  { x: [170, 50], px: [59, 31], y: [100, 60], py: [77, 41], r: 22, pr: 71, s: 0.06, ps: 43 },  // Ellipse 93
+  { x: [160, 45], px: [67, 27], y: [120, 55], py: [89, 35], r: -20, pr: 79, s: 0.07, ps: 53 }, // Ellipse 94
+  { x: [140, 65], px: [91, 38], y: [130, 45], py: [57, 32], r: 16, pr: 101, s: 0.08, ps: 61 }, // Ellipse 95
+  { x: [150, 50], px: [63, 33], y: [140, 50], py: [73, 28], r: -18, pr: 67, s: 0.06, ps: 49 }, // Ellipse 96
+];
+const bgBlobs = [...document.querySelectorAll(".bg-blob")];
+const wave = (t, amps, periods) =>
+  amps.reduce((sum, a, i) => sum + a * Math.sin((2 * Math.PI * t) / periods[i]), 0);
+
+if (!reduceMotion) {
+  const bgStart = performance.now();
+  const bgFrame = (now) => {
+    const t = (now - bgStart) / 1000;
+    const k = smoother(Math.min(1, t / BG_EASE_IN_S));   // eases in from Figma's layout
+    bgBlobs.forEach((el, i) => {
+      const f = BG_FLOWS[i];
+      const x = k * wave(t, f.x, f.px);
+      const y = k * wave(t, f.y, f.py);
+      const r = k * f.r * Math.sin((2 * Math.PI * t) / f.pr);
+      const s = 1 + k * f.s * Math.sin((2 * Math.PI * t) / f.ps);
+      el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${r.toFixed(3)}deg) scale(${s.toFixed(4)})`;
+    });
+    requestAnimationFrame(bgFrame);
+  };
+  requestAnimationFrame(bgFrame);
+}
+
+// ---- Instruction text (Figma Desktop - 1, 3, 4, 8, 9) ----
+// One line at a time, for what's on screen. Each fades in, stays up long
+// enough to read, then fades out by itself (see .hint in styles-3d.css). It
+// comes back if you reach that screen again.
+//   welcome  intro and the turn into 3D           (Desktop - 1)
+//   open     3D player, lid shut                  (Desktop - 3)
+//   browse   albums open                          (Desktop - 4)
+//   pick     albums, once you've dragged/scrolled
+//            or after a few seconds               (Desktop - 8)
+//   play     a record on the platter, not playing (Desktop - 9)
+// Nothing shows while a record plays, or with the lid open and no record.
+const HINT_PICK_AFTER_MS = 5000;
+const hints = Object.fromEntries([...document.querySelectorAll(".hint")].map((el) => [el.dataset.hint, el]));
+let browsed = false, browseTimer = 0;
+
+function currentHint() {
+  const c = stage.classList;
+  if (!c.contains("is-ready")) return "welcome";
+  if (c.contains("is-gallery")) return browsed ? "pick" : "browse";
+  if (!c.contains("is-open")) return "open";
+  if (record3d.classList.contains("is-on") && !c.contains("is-playing-record")) return "play";
+  return null;
+}
+// How long a line stays up once it has faded in: an easy reading pace
+// (about 0.3 s a word, plus a second to notice it), never under 2.5 s.
+const HINT_MS_PER_WORD = 300;
+const HINT_NOTICE_MS = 1000;
+const HINT_MIN_MS = 2500;
+const HINT_FADE_IN_MS = 1000;      // .hint.is-shown's delay + fade
+const readingTime = (el) =>
+  Math.max(HINT_MIN_MS, el.textContent.trim().split(/\s+/).length * HINT_MS_PER_WORD + HINT_NOTICE_MS);
+
+let hintKey = null, hintTimer = 0;
+function updateHint() {
+  const key = currentHint();
+  if (key === hintKey) return;     // same screen: let its line run its course
+  hintKey = key;
+  clearTimeout(hintTimer);
+  for (const [k, el] of Object.entries(hints)) el.classList.toggle("is-shown", k === key);
+  if (key) hintTimer = setTimeout(() => hints[key].classList.remove("is-shown"),
+    HINT_FADE_IN_MS + readingTime(hints[key]));
+}
+function markBrowsed() {
+  if (browsed) return;
+  browsed = true;
+  updateHint();
+}
+
+// Each time the albums open, start on "drag + scroll"; move on to "click the
+// desired track" once they've been dragged or scrolled, or after a pause.
+new MutationObserver(() => {
+  const open = stage.classList.contains("is-gallery");
+  if (open && !browseTimer) browseTimer = setTimeout(markBrowsed, HINT_PICK_AFTER_MS);
+  if (!open && browseTimer) { clearTimeout(browseTimer); browseTimer = 0; browsed = false; }
+  updateHint();
+}).observe(stage, { attributes: true, attributeFilter: ["class"] });
+new MutationObserver(updateHint).observe(record3d, { attributes: true, attributeFilter: ["class"] });
+window.addEventListener("wheel", () => { if (stage.classList.contains("is-gallery")) markBrowsed(); });
+window.addEventListener("pointermove", () => { if (drag && drag.moved) markBrowsed(); });
+
+requestAnimationFrame(updateHint); // the welcome line fades in with the intro

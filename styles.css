@@ -29,6 +29,29 @@ body {
   transform-origin: center center;
 }
 
+/* ==========================================================================
+   Background — Figma "background" (89:118): white with six blurred aura
+   blobs, behind everything. script.js drifts each blob slowly and
+   continuously (see "Background flow"); only transforms change, so the
+   browser draws each blurred blob once and just glides it.
+   ========================================================================== */
+.bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #ffffff;
+  pointer-events: none;
+}
+.bg-blob {
+  position: absolute;
+  will-change: transform;
+}
+.bg-blob img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* Everything is positioned in frame coordinates, relative to the turntable (Rectangle 1 at 367, 249). */
 .turntable {
   position: absolute;

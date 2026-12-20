@@ -199,6 +199,40 @@
 }
 .stage.is-ready { cursor: pointer; }
 
+/* ==========================================================================
+   Instruction text (Figma Desktop - 1, 3, 4, 8, 9)
+   ========================================================================== */
+/* Figma's font is the Neue Haas Grotesk Display 65 Medium trial installed on
+   this computer. It's used from the computer only (not copied into the site),
+   as the trial licence doesn't allow putting it on the web; visitors without
+   it see the nearest system grotesque. */
+@font-face {
+  font-family: "Haas Grot Disp 65";
+  src: local("Haas Grot Disp Trial 65 Medium"), local("HaasGrotDispTrial-65Medium");
+  font-weight: 500;
+}
+.hint {
+  position: absolute;
+  z-index: 5;
+  margin: 0;
+  font-family: "Haas Grot Disp 65", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;          /* Figma's auto line height for this font at 20px */
+  letter-spacing: 0;
+  color: #000;
+  white-space: pre;           /* keeps Figma's double spaces */
+  pointer-events: none;
+  /* Fading out: quick, so the next line never sits on top of it. */
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+/* Fading in: soft, and only once the previous line has mostly gone. */
+.hint.is-shown {
+  opacity: 1;
+  transition: opacity 0.7s ease 0.3s;
+}
+
 .cover--top {
   background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 705 526' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.20000000298023224'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(2.1584e-15 26.3 -26.3 2.8422e-15 352.5 263)'><stop stop-color='rgba(203,203,203,1)' offset='0'/><stop stop-color='rgba(255,255,255,1)' offset='1'/></radialGradient></defs></svg>");
 }
@@ -278,38 +312,30 @@
   width: 100px;
   height: 77px;
 }
-/* Hover: the art glides up while the sharp icon comes in over the blurred one,
-   focusing as it arrives. Both icons are Figma's solid renders (white backing,
-   same as the page), and the blurred one stays fully solid underneath until
-   the sharp one is all the way in, so nothing goes see-through mid-way (no
-   washed-out flash). At rest and fully hovered the two Figma icons show
-   exactly as designed. */
+/* Hover: the art glides up while the blurred icon turns into the sharp one.
+   The two are blended evenly (plus-lighter: each pixel is exactly part one
+   icon, part the other, and their opacities always add up to 1), so midway
+   nothing goes see-through, darker or lighter: no flash. Both icons are the
+   same colours, so the colour never changes either. At rest and fully
+   hovered the two Figma icons show exactly as designed. */
+.records-button { isolation: isolate; }
 .records-button__art {
   position: absolute;
   inset: 0;
+  mix-blend-mode: plus-lighter;
   --records-ease: cubic-bezier(0.25, 1, 0.5, 1);
-  transition: transform 0.6s var(--records-ease);
+  transition: transform 0.6s var(--records-ease), opacity 0.5s var(--records-ease);
   will-change: transform, opacity;
 }
-.records-button__art--blurred { transition: transform 0.6s var(--records-ease), opacity 0s; }
-.records-button__art--sharp {
-  opacity: 0;
-  filter: blur(2px);
-  transition: transform 0.6s var(--records-ease), opacity 0.45s var(--records-ease), filter 0.45s var(--records-ease);
-}
+.records-button__art--sharp { opacity: 0; }
 .records-button:hover .records-button__art,
 .records-button:focus-visible .records-button__art {
   transform: translateY(var(--records-hover-lift, -10px));
 }
-/* Only once the sharp icon is fully in does the blurred one clear away (its
-   soft edge reaches a few px past the sharp icon, so it eases off). */
 .records-button:hover .records-button__art--blurred,
-.records-button:focus-visible .records-button__art--blurred {
-  opacity: 0;
-  transition: transform 0.6s var(--records-ease), opacity 0.2s ease 0.4s;
-}
+.records-button:focus-visible .records-button__art--blurred { opacity: 0; }
 .records-button:hover .records-button__art--sharp,
-.records-button:focus-visible .records-button__art--sharp { opacity: 1; filter: none; }
+.records-button:focus-visible .records-button__art--sharp { opacity: 1; }
 
 .stage.is-open .records-button {
   opacity: 1;

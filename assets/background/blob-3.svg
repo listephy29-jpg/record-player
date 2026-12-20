@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1208.32" height="1215.98" viewBox="862.847 -376.447 1208.32 1215.98" fill="none">
+<!-- Figma "background" (89:118) / Ellipse 93 -->
+<g filter="url(#filter2_f_0_4)">
+<ellipse cx="1467.01" cy="231.544" rx="261.5" ry="250.5" transform="rotate(-55.1699 1467.01 231.544)" fill="#A2E5E0"/>
+</g>
+<defs>
+<filter id="filter2_f_0_4" x="862.847" y="-376.447" width="1208.32" height="1215.98" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="175" result="effect1_foregroundBlur_0_4"/>
+</filter>
+</defs>
+</svg>
